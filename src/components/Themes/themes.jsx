@@ -38,7 +38,10 @@ export default function Themes() {
             const W = 1.08, GAP = .13;            // banner width and spacing
             const MIN_H = 3.25, MAX_H = 5.6;      // banner height is picked from the screen ratio, within these
             const fitH = () => {
-                const a = gl.clientWidth / gl.clientHeight, sp = 7 * W + 6 * GAP;
+                // Guard against 0x0 layout reads returning NaN and poisoning PlaneGeometry positions.
+                const w = gl.clientWidth || window.innerWidth, h = gl.clientHeight || window.innerHeight;
+                if (w <= 0 || h <= 0) return MIN_H;
+                const a = w / h, sp = 7 * W + 6 * GAP;
                 return a < 1 ? MIN_H : Math.min(MAX_H, Math.max(MIN_H, (sp + 1.75) / a - 1.45));
             };
             let H = fitH();
@@ -366,6 +369,8 @@ export default function Themes() {
             tl.to({}, { duration: 1.2 });
 
             function resize() {
+                const w = gl.clientWidth, h = gl.clientHeight;
+                if (w <= 0 || h <= 0) return;
                 const nh = fitH();
                 if (Math.abs(nh - H) > .02) {
                     H = nh;
@@ -376,8 +381,8 @@ export default function Themes() {
                         m.geometry = new THREE.PlaneGeometry(W, H, 40, 320).translate(0, -H / 2, 0);
                     });
                 }
-                renderer.setSize(gl.clientWidth, gl.clientHeight, false);
-                cam.aspect = gl.clientWidth / gl.clientHeight; cam.updateProjectionMatrix();
+                renderer.setSize(w, h, false);
+                cam.aspect = w / h; cam.updateProjectionMatrix();
             }
             resizeHandler = resize;
             window.addEventListener('resize', resizeHandler);

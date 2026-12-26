@@ -243,6 +243,8 @@ export default function MainPage() {
       ref={heroRef}
       className={`${styles.hero} ${orewa.variable} ${kogama.variable} ${norwester.variable}`}
       aria-label="Electrothon 9.0 Hero"
+      // PRE_PAINT_LAYOUT_SCRIPT sets inline CSS vars and data-portrait before hydration to prevent layout shift.
+      suppressHydrationWarning
     >
       <script dangerouslySetInnerHTML={{ __html: PRE_PAINT_LAYOUT_SCRIPT }} />
       {showClosedDoors && (
