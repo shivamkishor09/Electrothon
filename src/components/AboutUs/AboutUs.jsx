@@ -234,6 +234,7 @@ export default function ElectrothonAbout({
 
   return (
     <section
+      id="about"
       ref={rootRef}
       className="ab-root"
       style={{

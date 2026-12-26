@@ -223,6 +223,7 @@ export default function ElectrothonFAQ({
 
     return (
         <section
+            id="faq"
             className="faq-root"
             style={{
                 "--faq-font-nav": fontNav,

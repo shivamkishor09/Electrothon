@@ -37,12 +37,8 @@ export default function Home() {
       <FAQ />
       <Seam color="#A77B70" />
       <ContactUs />
-      <Seam color="#E9B69E" />
+      <Seam color="#E4D7C8" height="16vh" />
       <Footer />
-      {/* <EventsGalleryLoader />
-      <RunOfShowLoader /> */}
-      {/* <FAQ />
-      <ContactFooter /> */}
     </>
   );
 }

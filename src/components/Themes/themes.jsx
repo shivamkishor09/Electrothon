@@ -494,11 +494,13 @@ export default function Themes() {
     }
   `}</style>
 
-            <div id="track">
-                <div id="theme-stage">
-                    <canvas id="gl" ref={glRef}></canvas>
+            <section id="theme">
+                <div id="track">
+                    <div id="theme-stage">
+                        <canvas id="gl" ref={glRef}></canvas>
+                    </div>
                 </div>
-            </div>
+            </section>
         </>
     );
 }
