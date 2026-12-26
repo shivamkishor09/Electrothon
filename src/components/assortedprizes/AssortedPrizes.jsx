@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { IBM_Plex_Mono, Noto_Serif_JP, Shippori_Mincho, Yuji_Syuku } from "next/font/google";
+import { kogama, norwester, orewa } from "@/app/fonts";
 import "./assorted-prizes.css";
 
 const notoSerifJp = Noto_Serif_JP({ subsets: ["latin"], weight: ["700", "900"], variable: "--font-noto-serif-jp", display: "swap" });
@@ -13,15 +14,15 @@ const ibmMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["500", "700"], vari
 const PRIZE_STACKS = [
   {
     stackClass: "stack-1",
-    tier: "THIRD",
-    sealedKanji: "参",
-    sealedSub: "3RD · SEALED",
-    verticalNote: "敢闘賞",
-    kanjiHero: "三位",
-    hanko: "入賞",
-    tierLabel: "3RD PLACE · TECHNICAL",
+    tier: "CHAMPION",
+    sealedKanji: "極",
+    sealedSub: "1ST · SEALED",
+    verticalNote: "最優秀賞",
+    kanjiHero: "優勝",
+    hanko: "極上",
+    tierLabel: "1ST PLACE · CHAMPION",
     bounty: "COMING SOON",
-    perk: "2TB NVMe SSD + API Credits & Bronze Seal",
+    perk: "Pro Workstation + GPU Credits & Plaque",
   },
   {
     stackClass: "stack-2",
@@ -37,17 +38,24 @@ const PRIZE_STACKS = [
   },
   {
     stackClass: "stack-3",
-    tier: "CHAMPION",
-    sealedKanji: "極",
-    sealedSub: "1ST · SEALED",
-    verticalNote: "最優秀賞",
-    kanjiHero: "優勝",
-    hanko: "極上",
-    tierLabel: "1ST PLACE · CHAMPION",
+    tier: "THIRD",
+    sealedKanji: "参",
+    sealedSub: "3RD · SEALED",
+    verticalNote: "敢闘賞",
+    kanjiHero: "三位",
+    hanko: "入賞",
+    tierLabel: "3RD PLACE · TECHNICAL",
     bounty: "COMING SOON",
-    perk: "Pro Workstation + GPU Credits & Plaque",
+    perk: "2TB NVMe SSD + API Credits & Bronze Seal",
   },
 ];
+
+// Kogama lacks digit glyphs; render integer runs in Norwester (via src/app/fonts.js).
+function withNorwesterDigits(text) {
+  return text.split(/(\d+)/).map((part, i) =>
+    /^\d+$/.test(part) ? <span key={i} className="font-num">{part}</span> : part
+  );
+}
 
 const SCATTER = [
   { x: -38, yPad: 10, rotation: -68 },
@@ -373,7 +381,10 @@ export default function AssortedPrizes() {
       let curX = 0;
       let t = 0;
 
-      scene.querySelectorAll(".stack").forEach((stack) => {
+      // Sort visually left-to-right so the samurai walks in order for both desktop (2-1-3) and mobile (1-2-3).
+      Array.from(scene.querySelectorAll(".stack"))
+        .sort((a, b) => a.offsetLeft - b.offsetLeft)
+        .forEach((stack) => {
         const rolls = stack.querySelectorAll(".roll");
         const card = stack.querySelector(".bounty-card");
         const slashArc = stack.querySelector(".slash-arc");
@@ -474,7 +485,7 @@ export default function AssortedPrizes() {
   return (
     <section
       ref={sceneRef}
-      className={`prizes-scene ${notoSerifJp.variable} ${shippori.variable} ${yuji.variable} ${ibmMono.variable}`}
+      className={`prizes-scene ${orewa.variable} ${kogama.variable} ${norwester.variable} ${notoSerifJp.variable} ${shippori.variable} ${yuji.variable} ${ibmMono.variable}`}
       id="assorted-prizes"
       aria-label="Hackathon Prizes"
     >
@@ -511,7 +522,7 @@ export default function AssortedPrizes() {
               <div className="card-monochrome-cover">
                 <div className="kamon-watermark" aria-hidden="true">❖</div>
                 <span className="sealed-kanji">{item.sealedKanji}</span>
-                <span className="sealed-sub">{item.sealedSub}</span>
+                <span className="sealed-sub">{withNorwesterDigits(item.sealedSub)}</span>
               </div>
               <div className="card-revealed-content">
                 <div className="vertical-side-note" aria-hidden="true">{item.verticalNote}</div>
@@ -519,7 +530,7 @@ export default function AssortedPrizes() {
                   <span className="kanji-hero">{item.kanjiHero}</span>
                   <span className="hanko-mark">{item.hanko}</span>
                 </div>
-                <div className="tier-label">{item.tierLabel}</div>
+                <div className="tier-label">{withNorwesterDigits(item.tierLabel)}</div>
                 <div className="sumi-divider" />
                 <div className="cash-bounty-row">
                   <span>BOUNTY</span>
